@@ -3,606 +3,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Undangan Pernikahan Digital Premium</title>
+    <title>The Wedding of Tantan & Tariza</title>
+    <!-- Tailwind CSS untuk Layout Modern -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Elegan & Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
             font-family: 'Montserrat', sans-serif;
-            background-color: #f7f4ef;
-            color: #4a4a4a;
-            text-align: center;
-            line-height: 1.6;
-            overflow-x: hidden;
+            background-color: #F9F8F4;
+            color: #333333;
         }
-
-        /* Cover Overlay Screen */
-        #gate-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1920') no-repeat center center/cover;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+        .font-serif-elegant {
+            font-family: 'Cormorant Garamond', serif;
         }
-
-        #gate-overlay.opened {
-            transform: translateY(-100%);
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .gate-title {
-            font-family: 'Alex Brush', cursive;
-            font-size: 4.5rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .gate-btn {
-            background-color: #d4af37;
-            color: white;
-            border: none;
-            padding: 12px 28px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            border-radius: 30px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            transition: 0.3s;
-            margin-top: 30px;
-            text-transform: uppercase;
-        }
-
-        .gate-btn:hover {
-            background-color: #c5a028;
-            transform: scale(1.05);
-        }
-
-        /* Floating Audio Control */
-        .audio-control {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            width: 50px;
-            height: 50px;
-            background-color: rgba(212, 175, 55, 0.9);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            z-index: 999;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            font-size: 1.2rem;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.08); }
-            100% { transform: scale(1); }
-        }
-
-        /* Hero Main Section */
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), 
-                        url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1920') no-repeat center center/cover;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            padding: 20px;
-        }
-
-        .hero h2 {
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            font-weight: 300;
-        }
-
-        .hero h1 {
-            font-family: 'Alex Brush', cursive;
-            font-size: 5.5rem;
-            margin: 15px 0;
-            font-weight: 400;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            letter-spacing: 2px;
-            font-weight: 300;
-        }
-
-        /* Content Sections */
-        section {
-            padding: 80px 20px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            color: #8a7355;
-            margin-bottom: 30px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 2px;
-            background-color: #d4af37;
-            margin: 10px auto 0 auto;
-        }
-
-        .quote-box {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            max-width: 650px;
-            margin: 0 auto 50px auto;
-            color: #666;
-            font-size: 1.1rem;
-            line-height: 1.8;
-        }
-
-        /* Mempelai Profile */
-        .couple-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
-            margin-top: 20px;
-        }
-
-        @media(min-width: 768px) {
-            .couple-wrapper {
-                flex-direction: row;
-                justify-content: space-around;
-            }
-        }
-
-        .mempelai-card {
-            padding: 20px;
-            max-width: 320px;
-        }
-
-        .mempelai-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 20px;
-            border: 4px solid #fff;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-        }
-
-        .nama-lengkap {
-            font-family: 'Alex Brush', cursive;
-            font-size: 3rem;
-            color: #d4af37;
-            margin-bottom: 5px;
-        }
-
-        .ortu {
-            font-size: 0.85rem;
-            color: #777;
-            margin-top: 5px;
-        }
-
-        .ampersand-middle {
-            font-family: 'Alex Brush', cursive;
-            font-size: 4rem;
-            color: #8a7355;
-            align-self: center;
-        }
-
-        /* Card Acara */
-        .event-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        @media (min-width: 768px) {
-            .event-grid {
-                flex-direction: row;
-            }
-        }
-
-        .event-card {
-            flex: 1;
-            background: white;
-            padding: 40px 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(138,115,85,0.08);
-            border: 1px solid #eeebe3;
-            transition: transform 0.3s ease;
-        }
-
-        .event-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .event-card h3 {
-            font-family: 'Playfair Display', serif;
-            color: #8a7355;
-            margin-bottom: 15px;
-            font-size: 1.6rem;
-        }
-
-        /* Countdown */
-        .countdown-section {
-            background-color: #eae3d5;
-            padding: 50px 20px;
-            border-radius: 20px;
-            margin-top: 50px;
-        }
-
-        .countdown-display {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 25px;
-        }
-
-        .countdown-box {
-            background: white;
-            min-width: 80px;
-            padding: 15px 10px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
-        }
-
-        .countdown-box span {
-            display: block;
-            font-size: 2rem;
-            font-weight: 600;
-            color: #8a7355;
-        }
-
-        .countdown-box label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #888;
-        }
-
-        /* RSVP Form & Wishes */
-        .rsvp-section {
-            background-color: white;
-            border-radius: 20px;
-            padding: 40px 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            margin-top: 50px;
-            text-align: left;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .rsvp-form h3 {
-            font-family: 'Playfair Display', serif;
-            color: #8a7355;
-            text-align: center;
-            margin-bottom: 25px;
-            font-size: 1.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 0.95rem;
-            color: #4a4a4a;
-            background-color: #fcfbfa;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: #d4af37;
-        }
-
-        .btn-submit {
-            width: 100%;
-            background-color: #8a7355;
-            color: white;
-            border: none;
-            padding: 14px;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .btn-submit:hover {
-            background-color: #725e44;
-        }
-
-        /* Guest Wish Wall */
-        .wishes-wall {
-            margin-top: 30px;
-            max-height: 250px;
-            overflow-y: auto;
-            border-top: 1px solid #eee;
-            padding-top: 20px;
-        }
-
-        .wish-item {
-            background-color: #fdfcf9;
-            padding: 12px 15px;
-            border-radius: 8px;
-            margin-bottom: 12px;
-            border-left: 3px solid #d4af37;
-            font-size: 0.9rem;
-        }
-
-        .wish-name {
-            font-weight: 600;
-            color: #8a7355;
-            margin-bottom: 3px;
-        }
-
-        .btn-maps {
-            display: inline-block;
-            padding: 10px 22px;
-            background-color: #d4af37;
-            color: white;
-            text-decoration: none;
-            border-radius: 20px;
-            margin-top: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .btn-maps:hover {
-            background-color: #c5a028;
-        }
-
-        footer {
-            padding: 50px 20px;
-            background-color: #2b261f;
-            color: #c3b9aa;
-            font-size: 0.85rem;
-            margin-top: 80px;
+        html {
+            scroll-behavior: smooth;
         }
     </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col items-center justify-between overflow-x-hidden">
 
-    <!-- OVERLAY COVER SCREEN -->
-    <div id="gate-overlay">
-        <h2>The Wedding Invitation of</h2>
-        <h1 class="gate-title">Tantan & Tariza</h1>
-        <p>Sabtu, 27 Januari 2027</p>
-        <button class="gate-btn" onclick="openInvitation()">Buka Undangan</button>
-    </div>
+    <!-- MUSIK LATAR (Bermuara - Rizky Febian & Mahalini) -->
+<audio id="bg-music" loop>
+    <source src="bermuara.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
 
-    <!-- FLOATING AUDIO CONTROL -->
-    <div class="audio-control" id="audioBtn" onclick="toggleAudio()">
+    <!-- TOMBOL MUSIK FLOATING -->
+    <button id="music-control" class="fixed bottom-6 right-6 bg-[#607274] text-white p-4 rounded-full shadow-xl z-50 hover:bg-[#4D5D5F] transition-all hidden text-lg cursor-pointer">
         🎵
-    </div>
+    </button>
 
-    <!-- EMBEDDED AUDIO ELEMENTS (Using public royalty-free instrumental wedding track) -->
-    <audio id="weddingMusic" loop>
-        <source src=https://youtu.be/GAf2DQPYvGE?si=frnIHTbhhFg2iS2Y&t=58>
-    </audio>
-
-    <!-- MAIN HERO -->
-    <div class="hero">
-        <h2>The Wedding of</h2>
-        <h1>Tantan & Tariza</h1>
-        <p>27 . 01 . 2027</p>
-    </div>
-
-    <!-- MEMPELAI SECTION -->
-    <section>
-        <div class="quote-box">
-            "Maka di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang." <br><span style="font-size:0.9rem; display:block; margin-top:10px;">(Ar-Rum: 21)</span>
-        </div>
-
-        <h2 class="section-title">Mempelai</h2>
-        <div class="couple-wrapper">
-            <div class="mempelai-card">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400" alt="Tantan" class="mempelai-img">
-                <h3 class="nama-lengkap">Tantan Sabilul Mutaqin</h3>
-                <p class="ortu">Putra dari Bapak Sugianto <br>& Ibu Haryati</p>
-            </div>
-
-            <div class="ampersand-middle">&</div>
-
-            <div class="mempelai-card">
-                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400" alt="Tariza" class="mempelai-img">
-                <h3 class="nama-lengkap">Tariza Revindawati</h3>
-                <p class="ortu">Putri dari Bapak Subandi <br>& Ibu Rovi</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ACARA & LOKASI -->
-    <section style="background-color: #faf8f5; max-width: 100%;">
-        <div style="max-width: 900px; margin: 0 auto;">
-            <h2 class="section-title">Waktu & Tempat</h2>
-            <p style="margin-bottom: 20px; padding: 0 15px;">Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir di acara kebahagiaan kami.</p>
-            
-            <div class="event-grid">
-                <div class="event-card">
-                    <h3>Akad Nikah</h3>
-                    <p><strong>Rabu, 27 Januari 2027</strong></p>
-                    <p>Pukul 08.00 - 10.00 WIB</p>
-                    <p style="margin-top:15px; color:#666;"><strong>Gedung Serbaguna Muding</strong><br>Jl. Muding Timur, Denpasar Bali</p>
-                    <a href="https://maps.google.com" target="_blank" class="btn-maps">📍 Google Maps</a>
-                </div>
-
-            <!-- COUNTDOWN DISPLAY -->
-            <div class="countdown-section">
-                <h4 style="font-family:'Playfair Display',serif; font-size:1.2rem; color:#8a7355;">Menghitung Hari Menuju Acara</h4>
-                <div class="countdown-display">
-                    <div class="countdown-box"><span id="days">00</span><label>Hari</label></div>
-                    <div class="countdown-box"><span id="hours">00</span><label>Jam</label></div>
-                    <div class="countdown-box"><span id="minutes">00</span><label>Menit</label></div>
-                    <div class="countdown-box"><span id="seconds">00</span><label>Detik</label></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- RSVP & WISHES SECTION -->
-    <section>
-        <h2 class="section-title">Konfirmasi & Ucapan</h2>
+    <!-- SECTION 1: COVER / OPENING -->
+    <section id="cover" class="w-full min-h-screen flex flex-col items-center justify-center text-center px-4 bg-gradient-to-b from-[#F2E8DF] to-[#E2D4C9] transition-all duration-1000 z-10">
+        <p class="text-xs tracking-[0.3em] uppercase text-[#607274] font-semibold mb-4">The Wedding Invitation</p>
+        <h1 class="font-serif-elegant text-5xl md:text-7xl font-bold text-[#607274] my-2">Tantan & Tariza</h1>
+        <p class="text-sm tracking-widest text-gray-700 font-medium mt-2">Rabu, 27 Januari 2027</p>
         
-        <div class="rsvp-section">
-            <div class="rsvp-form">
-                <h3>Kehadiran & Doa Restu</h3>
-                <form id="formRsvp" onsubmit="submitWish(event)">
-                    <div class="form-group">
-                        <label for="nama">Nama Lengkap</label>
-                        <input type="text" id="nama" class="form-control" required placeholder="Contoh: Budi Santoso">
-                    </div>
-                    <div class="form-group">
-                        <label for="kehadiran">Konfirmasi Kehadiran</label>
-                        <select id="kehadiran" class="form-control" required>
-                            <option value="">-- Pilih Konfirmasi --</option>
-                            <option value="Hadir">SAYA AKAN HADIR</option>
-                            <option value="Tidak Hadir">MAAF, SAYA TIDAK BISA HADIR</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="ucapan">Ucapan & Doa Restu</label>
-                        <textarea id="ucapan" class="form-control" rows="4" required placeholder="Tuliskan ucapan selamat dan doa terbaikmu untuk mempelai..."></textarea>
-                    </div>
-                    <button type="submit" class="btn-submit">Kirim Ucapan</button>
-                </form>
-            </div>
-
-            <!-- Wall of wishes -->
-            <div class="wishes-wall" id="wishesWall">
-                <div class="wish-item">
-                    <div class="wish-name">Keluaraga Besar Gunawan (Hadir)</div>
-                    <div>Selamat menempuh hidup baru Tantan dan Tariza! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Amin.</div>
-                </div>
-                <div class="wish-item">
-                    <div class="wish-name">Siti Rahma (Hadir)</div>
-                    <div>Happy Wedding! Lancar-lancar sampai hari H yaa cantik dan ganteng. ✨</div>
-                </div>
-            </div>
+        <div class="mt-8 bg-white/80 backdrop-blur-md px-8 py-5 rounded-2xl border border-[#B2A496]/30 shadow-md max-w-xs w-full">
+            <p class="text-xs text-gray-500 font-medium mb-1">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <p class="font-bold text-gray-800 text-base">Mujiono</p>
         </div>
+
+        <button onclick="openInvitation()" class="mt-8 px-8 py-3.5 bg-[#607274] text-white text-xs font-bold tracking-widest uppercase rounded-full shadow-lg hover:bg-[#4D5D5F] hover:scale-105 transition-all duration-300 cursor-pointer">
+            ✉️ Open Invitation
+        </button>
     </section>
 
-    <footer>
-        <p>Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-        <h3 style="font-family:'Alex Brush', cursive; font-size:2.5rem; color:#d4af37; margin: 20px 0 10px 0;">Tantan & Tariza</h3>
-        <p style="color: #888; font-size: 0.8rem; margin-top:20px;">© 2026 Digital Invitation Wedding. Powered by HTML5.</p>
-    </footer>
+    <!-- MAIN CONTENT CONTAINER (Tersembunyi sebelum diklik) -->
+    <div id="main-content" class="w-full max-w-md mx-auto px-5 py-12 text-center hidden space-y-16 opacity-0 transition-opacity duration-1000">
+        
+        <!-- SECTION 2: INTRO & MEMPELAI -->
+        <section class="space-y-6">
+            <p class="font-serif-elegant italic text-1xl text-[#607274] font-medium">"Setelah perjalanan panjang menyusuri waktu, ego, dan ruang, kini hati kami telah menemukan pelabuhan terakhirnya. Kami memilih untuk saling bermuara, menyatukan dua cerita menjadi satu selamanya."</p>
+            <div class="pt-8 space-y-4">
+                <div class="bg-[#FAEED1] p-6 rounded-2xl border border-[#ded1b3]">
+                    <h2 class="font-serif-elegant text-3xl text-[#607274] font-bold">Tantan Sabilul M.</h2>
+                    <p class="text-xs text-gray-600 mt-2 font-medium">Putra dari Bapak Sugiyanto & Ibu Haryati</p>
+                </div>
+                <p class="font-serif-elegant text-3xl text-gray-400 font-bold">&</p>
+                <div class="bg-[#FAEED1] p-6 rounded-2xl border border-[#ded1b3]">
+                    <h2 class="font-serif-elegant text-3xl text-[#607274] font-bold">Tariza Revindawati</h2>
+                    <p class="text-xs text-gray-600 mt-2 font-medium">Putri dari Bapak Subandi & Ibu Rovi</p>
+                </div>
+            </div>
+        </section>
 
+        <!-- SECTION 3: ACARA & MAPS -->
+        <section class="bg-white p-8 rounded-3xl space-y-6 shadow-md border border-gray-200">
+            <h3 class="font-serif-elegant text-3xl text-[#607274] font-bold tracking-wide">Waktu & Tempat</h3>
+            <hr class="border-t border-gray-200 w-1/2 mx-auto">
+            
+            <div class="space-y-2">
+                <p class="font-bold text-gray-800 text-lg">Rabu, 27 Januari 2027</p>
+                <p class="text-sm font-semibold text-[#607274]">Akad: 09.00 WITA | Resepsi: 11.00 WITA</p>
+            </div>
+
+            <div class="text-sm text-gray-700 bg-[#F9F8F4] p-4 rounded-xl space-y-1">
+                <p class="font-bold">Kediaman Wanita</p>
+                <p class="text-xs text-gray-500">Jl. Muding Rahayu, Bali</p>
+            </div>
+
+            <a href="https://maps.app.goo.gl/9Y1HWW8UxK7hcmnk8" target="_blank" class="inline-block w-full text-center text-xs font-bold tracking-wider uppercase bg-[#607274] text-white py-3 rounded-xl shadow-md hover:bg-[#4D5D5F] transition-colors">
+                📍 Maps Lokasi Acara
+            </a>
+        </section>
+
+        <!-- SECTION 4: KONFIRMASI KEHADIRAN (RSVP) & UCAPAN -->
+        <section class="bg-[#F2E8DF] p-6 rounded-3xl shadow-md border border-[#E2D4C9] text-left">
+            <h3 class="font-serif-elegant text-3xl text-[#607274] font-bold text-center mb-2">Konfirmasi Kehadiran</h3>
+            <p class="text-xs text-gray-600 text-center mb-6">Mohon konfirmasi kehadiran Anda di bawah ini</p>
+            
+            <form id="rsvp-form" class="space-y-4" onsubmit="submitRSVP(event)">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nama Lengkap</label>
+                    <input type="text" id="rsvp-name" required class="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#607274]" placeholder="Contoh: Andi Wijaya">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Status Kehadiran</label>
+                    <select id="rsvp-status" required class="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#607274]">
+                        <option value="Hadir">Ya, Saya Akan Hadir</option>
+                        <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Ucapan & Doa Restu</label>
+                    <textarea id="rsvp-message" rows="3" required class="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#607274]" placeholder="Tulis ucapan selamat Anda..."></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-[#607274] hover:bg-[#4D5D5F] text-white text-xs font-bold uppercase py-3 rounded-xl shadow-md transition-all cursor-pointer text-center">
+                    Kirimi Ucapan & Konfirmasi ➔
+                </button>
+            </form>
+
+            <!-- Box List Ucapan yang Masuk -->
+            <div class="mt-6 bg-white/70 p-4 rounded-xl max-h-40 overflow-y-auto space-y-3" id="ucapan-box">
+                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Ucapan Sahabat:</p>
+                <div class="text-xs border-b border-gray-200 pb-2">
+                    <p class="font-bold text-gray-800">Rian <span class="text-[10px] text-green-600 bg-green-100 px-1.5 py-0.5 rounded-md ml-1">Hadir</span></p>
+                    <p class="text-gray-600 mt-0.5">Selamat ya Tantan & Tariza! Semoga lancar sampai hari H dan impian rumahnya cepat terwujud!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: DIGITAL GIFT (NO REKENING) -->
+        <section class="bg-white p-6 rounded-3xl shadow-md border border-gray-200 space-y-4">
+            <h3 class="font-serif-elegant text-3xl text-[#607274] font-bold">Digital Gift</h3>
+            <p class="text-xs text-gray-500 px-4">Bagi Bapak/Ibu/Saudara/i yang ingin mengirimkan hadiah digital, dapat melalui rekening berikut:</p>
+            
+            <div class="border border-gray-200 rounded-2xl p-4 bg-[#F9F8F4] flex flex-col items-center justify-between space-y-3">
+                <div class="text-center">
+                    <p class="text-xs font-bold text-blue-800 tracking-widest">BANK BSI</p>
+                    <p class="font-mono text-base font-bold text-gray-800 tracking-wider mt-1" id="no-rek">7275093313</p>
+                    <p class="text-xs text-gray-500">a.n. Tantan Sabilul M.</p>
+                </div>
+                <button onclick="salinRekening()" id="btn-salin" class="bg-[#FAEED1] text-xs font-bold text-gray-700 px-4 py-2 rounded-xl hover:bg-[#ded1b3] transition-all cursor-pointer">
+                    📋 Salin No. Rekening
+                </button>
+            </div>
+        </section>
+
+        <!-- FOOTER PENUTUP -->
+        <footer class="pt-8 text-xs text-gray-400 tracking-widest uppercase">
+            <p>Jazakumullohukhoiro</p>
+            <p class="mt-2 font-serif-elegant text-sm text-[#607274] lowercase italic font-bold">@tantantariza.wedding</p>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT FOR INTERACTION -->
     <script>
-        // Audio Toggle Feature
-        const myAudio = document.getElementById("weddingMusic");
-        const audioBtn = document.getElementById("audioBtn");
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-control');
+        let isPlaying = false;
 
         function openInvitation() {
-            document.getElementById("gate-overlay").classList.add("opened");
-            // Auto play music when user clicks "Buka Undangan" due to browser autoplay policies
-            myAudio.play().catch(function(error) {
-                console.log("Autoplay music blocked or require direct interaction.");
-            });
-            audioBtn.innerText = "⏸️";
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.remove('hidden');
+                musicBtn.innerHTML = "🎵";
+            }).catch(error => console.log("Playback musik tertunda:", error));
+
+            const mainContent = document.getElementById('main-content');
+            mainContent.classList.remove('hidden');
+            
+            setTimeout(() => {
+                mainContent.classList.add('opacity-100');
+                mainContent.scrollIntoView({ behavior: 'smooth' });
+            }, 50);
         }
 
-        function toggleAudio() {
-            if (myAudio.paused) {
-                myAudio.play();
-                audioBtn.innerText = "⏸️";
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.innerHTML = "🔇";
             } else {
-                myAudio.pause();
-                audioBtn.innerText = "🎵";
+                bgMusic.play();
+                musicBtn.innerHTML = "🎵";
             }
+            isPlaying = !isPlaying;
+        });
+
+        function salinRekening() {
+            const noRek = document.getElementById('no-rek').innerText;
+            const btnSalin = document.getElementById('btn-salin');
+            
+            navigator.clipboard.writeText(noRek).then(() => {
+                btnSalin.innerHTML = "✅ Berhasil Disalin!";
+                btnSalin.classList.add('bg-green-100', 'text-green-700');
+                
+                setTimeout(() => {
+                    btnSalin.innerHTML = "📋 Salin No. Rekening";
+                    btnSalin.classList.remove('bg-green-100', 'text-green-700');
+                }, 2000);
+            });
         }
 
-        // Countdown Feature
-        const targetDate = new Date("Jan 27, 2027 08:00:00").getTime();
-
-        setInterval(function() {
-            const now = new Date().getTime();
-            const difference = targetDate - now;
-
-            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
-            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
-            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
-        }, 1000);
-
-        // Simulated Form Submission for Guest Wishes
-        function submitWish(event) {
+        function submitRSVP(event) {
             event.preventDefault();
-            const nameInput = document.getElementById("nama").value;
-            const statusInput = document.getElementById("kehadiran").value;
-            const wishText = document.getElementById("ucapan").value;
+            const name = document.getElementById('rsvp-name').value;
+            const status = document.getElementById('rsvp-status').value;
+            const message = document.getElementById('rsvp-message').value;
+            const ucapanBox = document.getElementById('ucapan-box');
 
-            // Create container element
-            const wishItem = document.createElement("div");
-            wishItem.className = "wish-item";
+            const newComment = document.createElement('div');
+            newComment.className = "text-xs border-b border-gray-200 pb-2 pt-1";
+            newComment.innerHTML = `
+                <p class="font-bold text-gray-800">${name} <span class="text-[10px] ${status === 'Hadir' ? 'text-green-600 bg-green-100' : 'text-red-600 bg-red-100'} px-1.5 py-0.5 rounded-md ml-1">${status}</span></p>
+                <p class="text-gray-600 mt-0.5">${message}</p>
+            `;
             
-            const wishName = document.createElement("div");
-            wishName.className = "wish-name";
-            wishName.innerText = nameInput + " (" + statusInput + ")";
-            
-            const wishContent = document.createElement("div");
-            wishContent.innerText = wishText;
-
-            wishItem.appendChild(wishName);
-            wishItem.appendChild(wishContent);
-
-            // Prepend to Wall
-            const wall = document.getElementById("wishesWall");
-            wall.insertBefore(wishItem, wall.firstChild);
-
-            // Reset Form
-            document.getElementById("formRsvp").reset();
-            alert("Jazakumullohukhoiro! Ucapan dan konfirmasi Anda telah tersimpan.");
+            ucapanBox.insertBefore(newComment, ucapanBox.childNodes[2]);
+            document.getElementById('rsvp-form').reset();
+            alert(`Terima kasih ${name}, konfirmasi telah tersimpan!`);
         }
     </script>
 </body>
